@@ -1,0 +1,17 @@
+schema_version = "1.0.0"
+
+id = "blender_harmony"
+version = "0.1.0"
+name = "Blender Harmony"
+tagline = "Cut-out peg and deformer animation for Grease Pencil"
+maintainer = "Kupeart"
+website = "https://kupeart.github.io/BlenderHarmony/"
+type = "add-on"
+
+blender_version_min = "5.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+tags = ["Animation", "Rigging", "Grease Pencil"]
+
+[build]
+paths_exclude_pattern = ["__pycache__/", "/.git/", "/.github/", "/.gitignore", "/tests/", "*.blend1", "*.zip"]

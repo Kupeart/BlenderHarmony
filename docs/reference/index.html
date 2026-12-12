@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender Harmony — Reference</title>
+<style>
+:root{
+  --bg:#1b1d22; --panel:#24262c; --ink:#eef0f3; --mut:#9aa0ab;
+  --line:#34373f; --acc:#5dd6b8; --acc2:#f2a65a; --warn:#e8614f; --proto:#c08ef0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+header{padding:44px 20px 24px;text-align:center;border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse at top,#2a2d35,#1b1d22 70%)}
+header h1{font-size:clamp(26px,4.5vw,40px);margin:0 0 6px;letter-spacing:-0.02em}
+header .tag{color:var(--mut);font-size:16px;margin:0 0 14px}
+header .links{font-size:14px;color:var(--mut)}
+nav.toc{max-width:980px;margin:22px auto 0;padding:0 20px}
+nav.toc .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+nav.toc a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:9px 12px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}
+nav.toc a:hover{border-color:var(--acc)}
+nav.toc a .n{color:var(--acc);margin-right:6px}
+main{max-width:860px;margin:0 auto;padding:30px 20px 80px}
+section.ch{margin:0 0 50px;scroll-margin-top:16px}
+section.ch h2{font-size:23px;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+section.ch h2 .n{color:var(--acc);font-size:15px;font-weight:700}
+section.ch h3{font-size:16px;margin:26px 0 8px;color:var(--ink)}
+section.ch > p.lede{color:var(--mut);margin:6px 0 16px;max-width:66ch}
+.badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  padding:2px 9px;border-radius:20px;background:#2d2438;color:var(--proto);border:1px solid #473658}
+ul.feat{margin:8px 0;padding-left:1.15em}
+ul.feat li{margin:5px 0}
+ul.feat li b{color:var(--ink)}
+.note{margin:14px 0;padding:10px 14px;background:#20232a;border-left:3px solid var(--acc2);
+  border-radius:0 8px 8px 0;color:var(--mut);font-size:14px}
+table.ref{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:14px}
+table.ref th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;
+  letter-spacing:.03em;padding:6px 10px;border-bottom:1px solid var(--line)}
+table.ref td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.ref tr:last-child td{border-bottom:0}
+.clipwrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.clipwrap video,.clipwrap img{display:block;width:100%;background:#000}
+.clipwrap img{object-fit:contain;background:#14151a}
+.cliprow{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+.cliprow .clipwrap{flex:1 1 260px;margin:0}
+.cliplabel{padding:8px 12px;font-size:12.5px;color:var(--mut);border-top:1px solid var(--line)}
+.gap{margin:14px 0;padding:10px 14px;background:#201c26;border-left:3px solid var(--proto);
+  border-radius:0 8px 8px 0;color:var(--mut);font-size:14px}
+kbd{background:#2d313a;border:1px solid var(--line);border-radius:4px;padding:1px 7px;font-size:0.85em;font-family:inherit;white-space:nowrap}
+code{background:#2d313a;padding:1px 6px;border-radius:4px;font-size:0.92em}
+hr.div{border:0;border-top:1px solid var(--line);margin:36px 0}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 20px;border-top:1px solid var(--line)}
+@media(max-width:640px){header{padding:34px 16px 20px} table.ref{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Blender Harmony — Reference</h1>
+<p class="tag">What every tool, node and panel does, and how it works. No walkthroughs — for that, see the <a href="../tutorial/index.html">Tutorial</a>.</p>
+<p class="links">v0.1.0-alpha · Blender 5.2+</p>
+</header>
+
+<nav class="toc">
+<div class="grid">
+  <a href="#start"><span class="n">0</span>Getting Started</a>
+  <a href="#drawing"><span class="n">1</span>Drawing</a>
+  <a href="#timing"><span class="n">2</span>Timing &amp; Exposure</a>
+  <a href="#rignodes"><span class="n">3</span>Rig Nodes</a>
+  <a href="#deformers"><span class="n">4</span>Deformers</a>
+  <a href="#switch"><span class="n">5</span>Switch Pegs &amp; Library</a>
+  <a href="#smart"><span class="n">6</span>Smart Actions</a>
+  <a href="#animate"><span class="n">7</span>Animate &amp; Keyframes</a>
+  <a href="#reflayers"><span class="n">8</span>Reference Layers</a>
+  <a href="#room3d"><span class="n">9</span>The 3D Room</a>
+  <a href="#doctor"><span class="n">10</span>Rig Doctor</a>
+  <a href="#shortcuts"><span class="n">11</span>Shortcuts &amp; Nodes</a>
+</div>
+</nav>
+
+<main>
+
+<section class="ch" id="start">
+<h2><span class="n">0</span>Getting Started</h2>
+<p class="lede">Blender Harmony adds Toon Boom-style rigging and cut-out animation on top of Blender's
+Grease Pencil, as a normal Blender extension.</p>
+<ul class="feat">
+  <li><b>Install:</b> Blender 5.2 or newer, from Disk or the Extensions platform. License: GPL-3.0-or-later.</li>
+  <li><b>Two interface modes</b> (add-on preferences): <b>Harmony mode</b> replaces Blender's top bar with
+  its own — the project name, three room tabs, the current file and frame, and a Harmony/Blender switch
+  (Blender's own menus move behind one small button). <b>Blender mode</b> keeps Blender's normal top bar and
+  only adds the switch.</li>
+  <li><b>Three rooms:</b> <b>Draw</b> (drawing and frame-by-frame animation), <b>Rig</b> (building and posing
+  the rig), <b>3D</b> (placing the 2D character and planes in front of a camera, in depth).</li>
+  <li><b>Show Tips</b> (preference): short how-to lines in the panels; turn off once you know the shortcuts.</li>
+  <li>A <kbd>?</kbd> button in the header opens the full built-in <a href="#shortcuts">Shortcuts</a> window at
+  any time.</li>
+</ul>
+</section>
+
+<section class="ch" id="drawing">
+<h2><span class="n">1</span>Drawing</h2>
+<p class="lede">Ordinary Grease Pencil drawing, plus tools built for cut-out work: a region-aware Bucket, an
+Eyedropper, sculpt brushes that reshape lines without redrawing them, and ready shapes.</p>
+
+<h3>Tools</h3>
+<ul class="feat">
+  <li><b>Select</b> (<kbd>Q</kbd>) — grab a point or curve handle and drag it, like Moho. <kbd>Q</kbd> again
+  returns to whichever tool you were using before.</li>
+  <li><b>Pen / Brush / Eraser</b> (<kbd>P</kbd> / <kbd>B</kbd> / <kbd>E</kbd>).</li>
+  <li><b>Bucket</b> (<kbd>I</kbd>) — see below.</li>
+  <li><b>Sculpt</b> (<kbd>G</kbd> from the Brush; in Shape mode <kbd>G</kbd> is plain Move) — see below.</li>
+  <li><b>Smart Transform</b> (<kbd>Ctrl</kbd>+<kbd>T</kbd>) — one tool with four modes: Transform, Warp,
+  Puppet and Temp Rig. See <a href="#deformers">Deformers</a> for Puppet/Temp Rig; Transform and Warp are
+  general-purpose reshaping with on-canvas handles.</li>
+  <li><b>New Part</b> (<kbd>Ctrl</kbd>+<kbd>N</kbd>).</li>
+  <li><kbd>Alt</kbd>+right-click picks the part under the cursor; clicking the same spot again picks the part
+  underneath it.</li>
+</ul>
+
+<h3>The Bucket</h3>
+<p>A click fills the shape under the cursor (<b>Shapes</b> source) or a new region bounded by visible line art
+(<b>Screen</b> source). Options: <b>Paint</b> (Fills / Lines / Both — whatever is under the cursor),
+<b>Layers</b> (<b>Lines Above</b> — the active part plus the visible parts above it, so a colour part under its
+line part fills correctly even with a sketch layer underneath; or Active / Selected / All Visible),
+<b>Extend</b> (the fill grows this many pixels under the lines, avoiding white slivers), <b>Close Gaps</b>
+(openings in the lines up to this size count as closed), and <b>Paint Unpainted</b> (only fill what has no
+colour yet). Drag to paint several shapes at once. <kbd>Alt</kbd>+drag draws a temporary boundary line;
+<kbd>Ctrl</kbd>+drag lasso-fills an area.</p>
+<div class="note">A colour layer sitting under a line layer (Harmony's classic line/colour split) is the one
+case the Bucket doesn't yet handle reliably. Until that's fixed, paint an oversized rough fill and trim it back
+to the line art above it with <b>Trim/Cutter</b> instead.</div>
+<div class="clipwrap">
+<video src="../tutorial/clips/trim_cutter_colour.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">A rough colour blob, then the same shape trimmed back to the outline above it, in Edit mode.</div>
+</div>
+
+<h3>Eyedropper</h3>
+<p>Click samples the material (<b>Material</b> mode) or the on-screen colour into the current fill
+(<b>Colour</b> mode). <kbd>Shift</kbd>+click samples colour into the line instead of the fill.
+<kbd>Ctrl</kbd>+click makes a brand-new material from the sampled shape.</p>
+<div class="clipwrap">
+<img src="img/eyedropper_panel.jpg" loading="lazy">
+<div class="cliplabel">The dropper icon next to the colour wheel — click it, then click the drawing to sample a colour.</div>
+</div>
+
+<h3>Sculpt brushes</h3>
+<p>Pull, Push, Inflate, Pinch and Thickness all reshape existing points instead of adding new strokes.
+<b>Pull</b> moves points to follow the brush directly; <b>Push</b> moves them incrementally along the stroke,
+softer and more gradual. <kbd>Shift</kbd>+drag always smooths; <kbd>Ctrl</kbd> (or the bar's <b>Invert</b>)
+reverses the brush's normal action (thinner↔inflate, push back…). <kbd>F</kbd> or <kbd>[</kbd>/<kbd>]</kbd>
+resize the brush; <kbd>Ctrl</kbd>+drag lasso-selects points first. <b>Selected Only</b> limits the effect to
+points you've already selected; <b>Mirror X</b> sculpts both sides of a symmetric shape at once; pen pressure
+can drive size and/or strength.</p>
+<div class="cliprow">
+<div class="clipwrap"><video src="../tutorial/clips/push_sculpt.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">Push, with Selected Only on.</div></div>
+<div class="clipwrap"><video src="../tutorial/clips/pushpull_compare.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">Pull then Push, fitting a filled shape to the line art.</div></div>
+<div class="clipwrap"><video src="../tutorial/clips/pull_sculpt.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">Pull with the brush rings visible (size + falloff).</div></div>
+</div>
+
+<h3>Shapes &amp; shape tools</h3>
+<ul class="feat">
+  <li><b>Ready shapes</b> (<kbd>Shift</kbd>+<kbd>A</kbd> pie — Square, Triangle, Circle, Star): drag to place;
+  <kbd>Shift</kbd> keeps proportions, <kbd>Alt</kbd> draws from the centre.</li>
+  <li><b>Symmetrize</b> mirrors the selected shapes left↔right around a vertex you click after running it.</li>
+  <li><b>Shape Order</b> moves the selected shapes forward/back within the part (<kbd>Shift</kbd>: all the way
+  to front/back).</li>
+  <li><b>Hide / Show Line</b>, with two neighbouring points selected, hides just the line segment between them
+  while keeping the fill.</li>
+  <li><b>Simplify Drawing</b> removes points from dense lines (a bristle brush or a lot of hair can leave
+  thousands of points, which slows deformers and the viewport).</li>
+  <li><b>Convert to Curves</b> turns old point-based lines (drawn before, or with Blender's own tools) into the
+  add-on's curve representation.</li>
+</ul>
+<div class="cliprow">
+<div class="clipwrap"><video src="../tutorial/clips/symmetrize.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">Symmetrize, mirroring a shape across its centre.</div></div>
+<div class="clipwrap"><video src="../tutorial/clips/circle_tool.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">The Circle ready-shape tool.</div></div>
+</div>
+
+<h3>Onion skin</h3>
+<p>Shows the frame before (red) and after (green) while you draw, so a new pose or a redrawn held frame can be
+lined up against its neighbours directly on the canvas.</p>
+<div class="clipwrap">
+<video src="../tutorial/clips/onion_held.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">Drawing a new pose over red/green onion-skin neighbours.</div>
+</div>
+
+<h3>Materials</h3>
+<ul class="feat">
+  <li>Each material remembers its own brush tip, size, and Stroke/Fill setting.</li>
+  <li>The <b>None</b> material (pinned at the top of the list) lets a shape carry its own colour, width and
+  opacity instead of sharing a material — handy for a one-off tweak.</li>
+  <li><b>Make Unique</b> gives the selected shapes (or what you draw next) a hidden private copy of the current
+  material, which can be dropped later with <b>Back to Shared</b>.</li>
+  <li><b>New / Duplicate / Delete Material</b>, <b>Delete Unused</b> (every material no drawing uses, across
+  every character) and <b>Delete All Materials</b> (every drawing falls back to one black-line/white-fill
+  Default).</li>
+</ul>
+<div class="cliprow">
+<div class="clipwrap"><img src="img/materials_panel.jpg" loading="lazy">
+<div class="cliplabel">The Materials panel close up: the material list, then Edit Material's Stroke/Fill, Size, Strength and Tip for the selected one.</div></div>
+<div class="clipwrap"><video src="../tutorial/clips/hair_drawing.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">Drawing a part's line art with a new material (Charcoal).</div></div>
+</div>
+</section>
+
+<section class="ch" id="timing">
+<h2><span class="n">2</span>Timing &amp; Exposure</h2>
+<p class="lede">Parts are rows in a Harmony-style timeline/Xsheet: drag to move drawings and keys, hold a pose
+over several frames, retime, and manage layers and folders.</p>
+<ul class="feat">
+  <li>Click/drag picks and moves drawings and keys; <kbd>Ctrl</kbd>+click adds to the pick without dragging.</li>
+  <li>Dragging a drawing's edge changes its <b>exposure</b> (how many frames it holds), stopping at the next
+  drawing. <b>+</b> / <b>−</b> do the same by one frame at a time.</li>
+  <li>Dragging the end of a picked run stretches its timing; dragging a loop bracket's end changes how many
+  times it repeats.</li>
+  <li><kbd>Backspace</kbd> clears to a blank from here (or clears the first frame outright); <kbd>K</kbd> splits
+  the drawing at the current frame into its own independent copy.</li>
+  <li><kbd>X</kbd> / <kbd>Delete</kbd> removes selected keys/drawings; <kbd>Ctrl</kbd>+<kbd>C</kbd> /
+  <kbd>Ctrl</kbd>+<kbd>V</kbd> copy/paste them at the current frame.</li>
+  <li>Right-click opens the frame menu: <b>Hold</b>, <b>Loop</b>, <b>Reverse</b>, <b>Ping-pong</b>,
+  <b>Insert Blank</b>, <b>Make Independent</b>.</li>
+  <li><b>Key Interpolation</b> sets how the selected keys move to their next key; <b>All Keys</b> changes every
+  key of the character and the camera at once, and sets what new keys use.</li>
+  <li><b>Onion Marker</b> marks specific drawings so "Onion: Marked" shows only those, instead of the
+  neighbours by distance.</li>
+  <li><b>Layer Properties</b> covers blend mode, opacity, tint, lights, onion skin, and render for one layer.</li>
+  <li><kbd>Ctrl</kbd>+<kbd>G</kbd> (or <b>Folder from Selection</b>) groups the selected layers into a folder;
+  dragging a row's name onto a folder moves it in. Double-click a row to rename it — renaming follows the layer
+  into its masks, its Lines twin, its deformers, and the matching rig node.</li>
+  <li><b>Light Table</b> fades every part you're not currently working on.</li>
+</ul>
+<div class="cliprow">
+<div class="clipwrap"><video src="../tutorial/clips/retiming.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">Dragging a range of keys to retime a beat.</div></div>
+<div class="clipwrap"><video src="../tutorial/clips/copypaste.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">Copying a shape and pasting it onto a later frame.</div></div>
+</div>
+</section>
+
+<section class="ch" id="rignodes">
+<h2><span class="n">3</span>Rig Nodes</h2>
+<p class="lede">The Rig Nodes editor is a live view and editor of the scene, similar to Toon Boom's Node View:
+the scene (layers, pegs, parenting, draw order) is always the source of truth, and the node tree is rebuilt
+from it whenever it changes — connecting or cutting a link in the tree edits the scene straight back.</p>
+
+<h3>Core nodes</h3>
+<table class="ref">
+<tr><th>Node</th><th>What it does</th></tr>
+<tr><td><b>Peg</b></td><td>A pivot (move / rotate / scale) that one or more parts, or other pegs, hang from.</td></tr>
+<tr><td><b>Drawing</b> (a part)</td><td>One drawn piece of the character, wired into a peg and the Composite.</td></tr>
+<tr><td><b>Composite</b></td><td>Combines parts in draw order (front to back); reorder with its own arrows.</td></tr>
+<tr><td><b>Sub-Composite</b></td><td>Groups several parts/pegs into one unit with its own order arrows and a single row in the layer list.</td></tr>
+<tr><td><b>Mask</b></td><td>A part is visible only inside its matte(s).</td></tr>
+<tr><td><b>Cutter</b></td><td>The same node as Mask with its Invert box on: the part is cut away <i>where</i> the matte is, instead of kept.</td></tr>
+<tr><td><b>Line / Colour</b></td><td>Splits a part into its colour (the part itself) and its lines (a locked twin layer, "&lt;part&gt; · Lines", kept an exact copy automatically) — each can be masked or reordered on its own.</td></tr>
+<tr><td><b>Auto-Patch</b></td><td>A Toon Boom idea: draws one part's colour over another's lines at a joint, so the seam between them disappears and they read as one piece.</td></tr>
+<tr><td><b>Envelope</b></td><td>See <a href="#deformers">Deformers</a>.</td></tr>
+</table>
+<div class="cliprow">
+<div class="clipwrap"><video src="clips/rig_nodes.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">The Rig Nodes editor: several parts wired into the Composite.</div></div>
+<div class="clipwrap"><video src="../tutorial/clips/subcomposite.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">A Sub-Composite grouping several parts and pegs.</div></div>
+</div>
+<div class="clipwrap">
+<img src="img/subcomposite_nodes.jpg" loading="lazy">
+<div class="cliplabel">The Sub-Composite node close up: Rpupil and an Envelope grouped into "Reye".</div>
+</div>
+
+<h3>Mask family, in full</h3>
+<ul class="feat">
+  <li><b>Matte only</b> marks a part as invisible (used purely as a matte) — different from hiding the layer,
+  which would also stop it masking.</li>
+  <li><b>Mask Area</b> ("holes"): an extra shape cut as a hole in what a mask shows.</li>
+  <li><b>Folder masks</b> apply a matte to a whole folder of parts at once.</li>
+  <li><b>Mask Onto Below</b> is a one-click shortcut: mask the selected part using the part right below it.</li>
+</ul>
+<div class="clipwrap">
+<video src="../tutorial/clips/mask.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">Teeth masked to the mouth outline.</div>
+</div>
+
+<h3>Hierarchy</h3>
+<p><b>Hang From</b> sets which part (or nothing) a part's peg hangs from — e.g. a forearm hangs from the upper
+arm. <b>Peg All</b> adds a peg to every part at once that doesn't have one yet.</p>
+<div class="cliprow">
+<div class="clipwrap"><video src="../tutorial/clips/pegs.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">Parts wired under a peg; the layer list nests them automatically.</div></div>
+<div class="clipwrap"><img src="img/pegs_nodes.jpg" loading="lazy">
+<div class="cliplabel">The same peg close up — Reye, Nose, Mustache, Teeth, Mouth and Head all hanging from it.</div></div>
+</div>
+
+<h3>Duplicate &amp; mirror</h3>
+<p><b>Duplicate Sub-Composite</b> makes a full copy of a folder/group: its parts, their Line/Colour split,
+masks, loops, and the pegs only they use. The follow-up <b>Adjust the Copy</b> dialog names the copy, offers a
+<b>Replace / With</b> rule to rename its parts (e.g. every "Reye" in the copy becomes "Leye" — type the rule
+once and it reuses it for every part inside), and a <b>Flip it</b> box to mirror the copy left↔right on the
+spot. A separate <b>Flip</b> command does the same mirroring later, in place, on an existing folder: the
+drawings, the pegs (with their keys), and the deformers all mirror together.</p>
+<div class="clipwrap">
+<video src="../tutorial/clips/duplicate.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">The right eye group duplicated, renamed and flipped to the left side.</div>
+</div>
+</section>
+
+<section class="ch" id="deformers">
+<h2><span class="n">4</span>Deformers</h2>
+<p class="lede">Three ways to bend a drawing without redrawing it, each suited to a different kind of shape.</p>
+
+<h3>Envelope</h3>
+<p>An outline (plus optional inner points) cut into triangles; move a point and the drawing inside its
+triangles bends with it — comparable to Moho's mesh deform or Spine's mesh. Internally: a hidden Grease Pencil
+layer ("the deformer layer") holds the outline/inner-point mesh per keyframe, with its own timeline row you can
+edit, move and key like a normal part; a hidden curve object is the animated cache Blender eases between keys;
+every drawing point affected stores which rest triangle it sits in and its three corner weights. A Geometry
+Nodes modifier applies the movement — it all renders with no external scripts.</p>
+<div class="cliprow">
+<div class="clipwrap"><video src="../tutorial/clips/envelope_add.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">Adding an Envelope and shaping its outline.</div></div>
+<div class="clipwrap"><video src="../tutorial/clips/envelope_test.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">Test mode: dragging an outline point squashes the eye.</div></div>
+<div class="clipwrap"><video src="../tutorial/clips/envelope_mouth.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">An Envelope on the mouth, posed for an expression.</div></div>
+</div>
+
+<h3>Puppet (Smart Transform → Puppet mode)</h3>
+<ul class="feat">
+  <li><kbd>Ctrl</kbd>+click adds a pin; drag a pin to bend the surrounding drawing; <kbd>Shift</kbd>+click adds
+  several; <kbd>Alt</kbd>+click or <kbd>X</kbd> removes one.</li>
+  <li>Each pin has its own <b>Stiffness</b> (soft rubber to a stiff limb).</li>
+  <li><b>Along the Drawing</b> (on by default) makes a pin pull only what's near it <i>along the lines</i>, not
+  across empty space — like Toon Boom's Shape-Aware deformation, so two eyelids meeting only at the corners
+  don't drag each other.</li>
+  <li><b>New Pins: No Spin</b> keeps freshly placed pins from rotating the drawing as they move (drag the pin's
+  own handle to turn it instead); untick it for pins that should turn the drawing as they move.</li>
+  <li><b>Curve Handles</b> shows a shape's own curve handles so you can drag one to reshape a curve directly —
+  it keeps following the pins. <kbd>Alt</kbd> on a handle makes a sharp corner, <kbd>Shift</kbd> smooths it.</li>
+  <li><b>Heat Map</b> visualizes how strongly the picked bone/pin pulls each point (red = fully, blue = not at
+  all) — useful while tuning a region's size.</li>
+</ul>
+<div class="cliprow">
+<div class="clipwrap"><video src="../tutorial/clips/puppet_hair_simple.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">A simple case: pins along a strand of hair.</div></div>
+<div class="clipwrap"><video src="../tutorial/clips/puppet.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">A fuller case: pins on the mouth/teeth, dragged narrower.</div></div>
+</div>
+
+<h3>Temp Rig → Make Deformer (Smart Transform → Temp Rig mode)</h3>
+<p>For chain-like shapes (hair, a tail, a floppy hat): <kbd>Ctrl</kbd>+click adds a bone from the picked joint;
+drag a joint to pose; <kbd>X</kbd> or <kbd>Alt</kbd>+click deletes one. <b>Stretchy Bones</b> lets dragging a
+joint lengthen/shorten its bone. <b>Joint Blend</b> controls how widely neighbouring bones share the drawing
+around a joint, so it bends round instead of kinking. Three binding modes decide how bones share the drawing:</p>
+<table class="ref">
+<tr><th>Binding</th><th>How it shares the drawing</th></tr>
+<tr><td><b>Region</b></td><td>Each bone pulls only what falls inside its own region (a capsule around it, fading at the edge, sized per-joint by dragging its orange dot); a point in no region follows the nearest bone.</td></tr>
+<tr><td><b>Flexi</b></td><td>Every bone pulls every point, the nearest one the most (the simpler, older method).</td></tr>
+<tr><td><b>Curve</b></td><td>The drawing bends along a smooth curve through the joints, keeping each point's distance along and across it — like Inkscape's Bend Path. Best for eyelids, a mouth, brows, hair.</td></tr>
+</table>
+<p>Pose the chain until the bend reads right, then <b>Make Deformer</b> bakes it into a permanent deformer node
+in the rig — from there it's posed and keyed exactly like an Envelope or Puppet.</p>
+<div class="cliprow">
+<div class="clipwrap"><video src="../tutorial/clips/makedeformer_simple.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">A simple case: a hair strand, posed and turned into a deformer.</div></div>
+<div class="clipwrap"><video src="../tutorial/clips/temprig_bones.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">A fuller case: a bone chain on a hat, then Make Deformer.</div></div>
+</div>
+
+<h3>Warp (Smart Transform → Warp mode)</h3>
+<p>A grid of draggable handles over the part, with adjustable X/Y divisions — more divisions make the bend more
+local. General-purpose reshaping that isn't tied to a particular rig concept.</p>
+</section>
+
+<section class="ch" id="switch">
+<h2><span class="n">5</span>Switch Pegs &amp; the Replacement Library</h2>
+<p class="lede">A Switch Peg is a normal peg whose children are complete alternate drawings ("slots" — front,
+3/4, back…) with exactly one showing at a time — Moho's Vitruvian bones, or Toon Boom's group swapping, built
+on the add-on's own pegs and folders.</p>
+<ul class="feat">
+  <li><b>Make Switch Peg</b> turns a normal peg into one: whatever already hangs on it becomes its first
+  replacement.</li>
+  <li>The <b>Replacement Library</b> panel: <b>Add Replacement</b> (a full copy of the one showing, ready to
+  redraw) or an existing folder; <b>New Empty Replacement</b> (draw one from scratch); <b>Remove Replacement</b>
+  (takes it out of the switch — <kbd>Shift</kbd> deletes it outright); <b>Move Replacement</b> (left/right in
+  the library, its keys follow); <b>Refresh Thumbnails</b>.</li>
+  <li><b>Show Replacement</b> switches which one is showing from here on — a stepped key when Rec is on, so it
+  reads cleanly on the timeline (its own row, and on the Master row).</li>
+  <li>A separate, per-part <b>Drawing Library</b>: <b>Add to Library</b> keeps the drawing showing now
+  (<kbd>Shift</kbd>: every drawing of the part); <b>Use This Drawing</b> re-points the exposure under the
+  playhead at a library drawing; <b>Rename Drawing</b>; <b>Remove from Library</b> (what's already exposed
+  stays).</li>
+  <li><b>Save Pose</b> / <b>Apply Pose</b> (<kbd>Shift</kbd>: only the selected part) / <b>Delete Pose</b> keep
+  a named pose of the whole character — pegs, deformers and replacements together — to reapply later.</li>
+</ul>
+<div class="gap">No screenshot yet — this wasn't used live in either session this reference was built from. Tell
+me when you've tried it, or want me to capture it myself.</div>
+</section>
+
+<section class="ch" id="smart">
+<h2><span class="n">6</span>Smart Actions <span class="badge">Prototype</span></h2>
+<p class="lede">The controller comes first, then the action it plays — deliberately the reverse of Moho's
+Smart Bones. A Smart Action is a short animation of the rig (pegs moving/turning/scaling, plus Switch Peg
+replacements) on its own private frames, driven by a controller you place and drag.</p>
+<ul class="feat">
+  <li><b>Controllers</b> — Slider, 2D Pad, or Dial — are drawn directly on the canvas (Draw/Rig rooms) and
+  dragged in Animate mode. Their values live as custom properties on the character, so they're keyable with Rec
+  too (a head-turn controller can itself be animated).</li>
+  <li>Several actions can add up, and two actions may share one controller (e.g. the left and right halves of a
+  Slider).</li>
+  <li>Playing a Smart Action never touches your main keys: it writes to each peg's <i>delta</i> transforms
+  (delta_location / delta_rotation_euler / delta_scale) every time the frame or a controller value changes. A
+  replacement switch goes through the Switch Peg's own slot property.</li>
+  <li><b>Set Action</b> edits the action on frames far past the end of your scene (so every normal tool still
+  works there); <b>Confirm</b> samples an offset per peg per frame (plus the raw keys, for re-editing later)
+  and clears the scratch frames again.</li>
+  <li><b>New Smart Action</b> (name it, pick Slider/Pad/Dial, place it, pose it), <b>Add Action Here</b> (a new
+  action on this side of the controller, straight into Set Action), <b>Add Corner Pose</b> (for a 2D Pad: a
+  pose for one corner of its 360° grid, e.g. a 3/4 view looking up), <b>Finish</b> / <b>Delete Smart Action</b>,
+  and folders to keep many actions organized.</li>
+  <li><b>Point Keys</b> let a Smart Action move a part's own drawn points on its private frames too (not just
+  peg transforms), the way Moho does it — for a squash that needs more than a peg move.</li>
+</ul>
+<div class="gap">No screenshot yet — this is a prototype that wasn't used live in either session this
+reference was built from. Tell me when you've tried it, or want me to capture it myself.</div>
+</section>
+
+<section class="ch" id="animate">
+<h2><span class="n">7</span>Animate &amp; Keyframes</h2>
+<p class="lede">The Rig tab's Animate mode (REC) records pose changes as keys; a few extra tools manage rest
+poses and the timing between poses.</p>
+<ul class="feat">
+  <li><b>REC Animate</b> — the viewport border turns red while recording; moving a peg, dragging a deformer
+  point, or posing a bone chain all key the current frame.</li>
+  <li><b>Keyframe All</b> keys every peg that's moved away from its rest pose or existing keys on this frame;
+  <kbd>Shift</kbd>+click keys <i>every</i> peg regardless, locking the whole pose down.</li>
+  <li><b>Set Rest Pose</b> remembers the current pose of every peg as its rest pose. <b>Make Rest Pose</b> keeps
+  a peg (or, with "every peg", the whole character) exactly where it is now as its rest pose <i>and clears its
+  keys</i> — meant for keys made by mistake while still building the rig.</li>
+  <li><b>Reset</b> puts the selected part or the whole character's Deformers / Pegs / Everything back to rest —
+  with Rec on that's a key, otherwise it can clear every key outright.</li>
+  <li><b>Tween Machine</b>: one long slider above the timeline. In Animate, it poses the selected pegs between
+  their previous and next key (0% = previous key, 100% = next, below 0%/above 100% overshoots); Apply sets a
+  key at the current frame. In Shape/Draw, it makes every unlocked part's drawing on this frame an inbetween of
+  the drawings before and after it (they need matching shapes/points — e.g. the later one started as a copy of
+  the earlier one).</li>
+  <li><b>Pose onion</b>, in the Draw/Rig rooms with Onion on while animating, ghosts the whole character at the
+  previous/next keyed poses (not just the current drawing) — how many keys each way follows the Onion Before/After
+  settings.</li>
+</ul>
+<div class="cliprow">
+<div class="clipwrap"><video src="../tutorial/clips/rec_basics.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">A simple case: one part's peg and pins, with REC on.</div></div>
+<div class="clipwrap"><video src="../tutorial/clips/rec_animate.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">A fuller case: posing several parts in a row.</div></div>
+</div>
+<div class="clipwrap">
+<video src="../tutorial/clips/playback.mp4" controls muted loop playsinline></video>
+<div class="cliplabel">Playback between posed frames — the expression animates smoothly.</div>
+</div>
+<div class="note tip" style="border-left-color:var(--acc)">A pivot is best set <i>before</i> you start keying a
+peg — moving it afterward changes what the existing keys mean. A part kept on its own peg, not shared with
+another part, re-poses the most predictably from one drawing to the next.</div>
+</section>
+
+<section class="ch" id="reflayers">
+<h2><span class="n">8</span>Reference Layers</h2>
+<p class="lede">Draw over, or time to, outside material — as an ordinary row in the timeline.</p>
+<ul class="feat">
+  <li><b>Add Reference</b> — an image, a video, or a sound (even pulled from a video's own soundtrack). It gets
+  its own timeline row with the usual visibility eye.</li>
+  <li><b>Fit to Camera</b> centres the reference in the camera frame, as big as it fits.</li>
+  <li><b>Export WAV</b> saves a Sound reference back out as a standalone file.</li>
+  <li><b>Remove Reference</b> takes out the row and its picture/sound together.</li>
+</ul>
+<div class="gap">No screenshot yet — neither session this reference was built from used a Reference layer.
+Tell me when you've tried it, or want me to capture it myself.</div>
+</section>
+
+<section class="ch" id="room3d">
+<h2><span class="n">9</span>The 3D Room</h2>
+<p class="lede">Places the flat 2D character, and any number of 2D planes (backgrounds, props), at depths in
+front of a camera — a small inset shows the camera's own view live inside the 3D view.</p>
+<ul class="feat">
+  <li><b>Pick</b> selects something in the shot; <b>Key Position</b> keyframes its depth, place and size on the
+  current frame; <b>Open in Room</b> jumps straight into a character's own Draw/Rig room from here.</li>
+  <li><b>Add 2D Plane</b> places a new drawing (a background, a prop…) at a depth in front of the camera, facing
+  it.</li>
+  <li><b>Add Camera</b> adds a camera looking at the character from the front.</li>
+  <li>The camera starts flat (orthographic), so depth changes nothing in its view; <b>Make It Deep</b> switches
+  it to perspective so moving things through depth actually matters.</li>
+  <li><b>Camera: Multiplane Move</b> moves the camera through the planes over a few frames, with keys at the
+  start and the end — the classic multiplane parallax move.</li>
+  <li><b>Show / Hide</b> toggles something in the 3D view only — it doesn't change what renders.</li>
+  <li><b>3D Order</b> keeps the flat Composite's draw order following each part's real depth: moving a part
+  closer to or further from the camera reorders it correctly without you touching the Composite by hand.</li>
+</ul>
+<div class="gap">No screenshot yet — the one capture of this room so far caught a known display bug (the camera
+inset rendering solid black), which isn't representative. Tell me when you've used it, or want me to capture it
+myself once that's fixed.</div>
+</section>
+
+<section class="ch" id="doctor">
+<h2><span class="n">10</span>Rig Doctor</h2>
+<p class="lede">A built-in health check for the rig, run on demand (Check Rig) and automatically whenever
+something's changed since the last look.</p>
+<p>It flags, and where it safely can, fixes:</p>
+<ul class="feat">
+  <li>A mask or Cutter pointing at a part that was deleted or renamed away — the stale reference is removed.</li>
+  <li>A Line/Colour split link to a part that's gone.</li>
+  <li>A Mask Area (hole) or a matte-only mark left over for a part that no longer exists.</li>
+  <li>A folder mask pointing at a folder or part that's gone.</li>
+  <li>A deformer whose bent part(s) were deleted — the deformer drops them.</li>
+  <li>A deformer's Geometry Nodes modifier gone missing — rebuilt automatically.</li>
+  <li>A leftover modifier with no matching deformer any more — removed.</li>
+</ul>
+<p>What it flags but leaves for you to decide (it can't safely guess the fix):</p>
+<ul class="feat">
+  <li>A deformer whose timeline row was deleted — delete the deformer, or Undo.</li>
+  <li>A deformer that "rode" on another deformer which is now gone — it's told to stand on its own.</li>
+  <li>A Switch Peg that lost its switch folder.</li>
+  <li><i>Note only, not a problem:</i> a peg with nothing hanging on it at all.</li>
+</ul>
+<div class="gap">No screenshot yet — Check Rig wasn't run live in either session this reference was built from.
+Tell me when you've tried it, or want me to capture it myself.</div>
+</section>
+
+<section class="ch" id="shortcuts">
+<h2><span class="n">11</span>Shortcuts &amp; Quick Node Reference</h2>
+<p class="lede">The same table the in-app <kbd>?</kbd> button opens (Shortcuts window), for lookup here too.</p>
+
+<h3>Tools (Draw room)</h3>
+<table class="ref">
+<tr><td><kbd>Q</kbd></td><td>Select (again: back to the tool before)</td></tr>
+<tr><td><kbd>P</kbd> / <kbd>B</kbd> / <kbd>E</kbd></td><td>Pen / Brush / Eraser</td></tr>
+<tr><td><kbd>I</kbd></td><td>Bucket</td></tr>
+<tr><td><kbd>G</kbd></td><td>Sculpt (from the Brush; in Shape mode, Move)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Smart Transform</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>New part</td></tr>
+<tr><td><kbd>Alt</kbd>+right-click</td><td>pick the part under the cursor</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td><td>show / hide points</td></tr>
+</table>
+
+<h3>Brush &amp; Bucket</h3>
+<table class="ref">
+<tr><td><kbd>F</kbd></td><td>brush size</td></tr>
+<tr><td><kbd>Alt</kbd>+click</td><td>pick the material under the cursor</td></tr>
+<tr><td>Bucket: click</td><td>fill (the shape, or the Screen area)</td></tr>
+<tr><td>Bucket: drag</td><td>paint several shapes</td></tr>
+<tr><td>Bucket: <kbd>Alt</kbd>+drag</td><td>a temporary boundary line</td></tr>
+<tr><td>Bucket: <kbd>Ctrl</kbd>+drag</td><td>lasso fill</td></tr>
+</table>
+
+<h3>Eyedropper</h3>
+<table class="ref">
+<tr><td>click</td><td>Material: its material · Colour: its colour, into the fill</td></tr>
+<tr><td><kbd>Shift</kbd>+click</td><td>Colour: into the line</td></tr>
+<tr><td><kbd>Ctrl</kbd>+click</td><td>a new material from that shape</td></tr>
+</table>
+
+<h3>Sculpt (Pull, Push, Inflate, Pinch, Thickness)</h3>
+<table class="ref">
+<tr><td>drag</td><td>sculpt</td></tr>
+<tr><td><kbd>Ctrl</kbd>+drag</td><td>lasso select points</td></tr>
+<tr><td><kbd>Shift</kbd>+drag</td><td>smooth</td></tr>
+<tr><td><kbd>Ctrl</kbd></td><td>the opposite action (or Invert in the bar)</td></tr>
+<tr><td><kbd>F</kbd> / <kbd>[</kbd> <kbd>]</kbd></td><td>brush size</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>A</kbd></td><td>clear the selection</td></tr>
+</table>
+
+<h3>Smart Transform</h3>
+<table class="ref">
+<tr><td>Transform</td><td>drag inside: move · corners/sides: scale (<kbd>Shift</kbd>: even, <kbd>Alt</kbd>: from the middle) · outside a corner: turn (<kbd>Ctrl</kbd>: 15° steps) · the <code>+</code>: the pivot</td></tr>
+<tr><td>Warp</td><td>drag a grid point · <kbd>Shift</kbd>+click: several</td></tr>
+<tr><td>Puppet</td><td><kbd>Ctrl</kbd>+click: a pin · drag: bend · <kbd>Shift</kbd>+click: several · <kbd>Alt</kbd>+click / <kbd>X</kbd>: remove · drag a curve handle: shape the curve (<kbd>Alt</kbd>: sharp corner, <kbd>Shift</kbd>: smooth)</td></tr>
+<tr><td>Temp Rig</td><td><kbd>Ctrl</kbd>+click: a bone from the picked joint · drag a joint: pose · <kbd>X</kbd> / <kbd>Alt</kbd>+click: delete</td></tr>
+<tr><td><kbd>Enter</kbd> / <kbd>Esc</kbd></td><td>apply / cancel</td></tr>
+<tr><td><kbd>Ctrl</kbd>+drag</td><td>lasso select points (Transform, Warp)</td></tr>
+</table>
+
+<h3>Timeline</h3>
+<table class="ref">
+<tr><td>click / drag</td><td>pick / move drawings and keys</td></tr>
+<tr><td><kbd>Ctrl</kbd>+click</td><td>add to the pick (no drag)</td></tr>
+<tr><td>drag an edge</td><td>change the exposure (stops at the next drawing)</td></tr>
+<tr><td>drag the end of a picked run</td><td>stretch its timing</td></tr>
+<tr><td>drag a loop bracket's end</td><td>more / fewer repeats</td></tr>
+<tr><td><kbd>Backspace</kbd></td><td>a blank from here (first frame: clears it)</td></tr>
+<tr><td><kbd>K</kbd></td><td>split here</td></tr>
+<tr><td><kbd>X</kbd> / <kbd>Delete</kbd></td><td>delete</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>copy / paste</td></tr>
+<tr><td><kbd>+</kbd> / <kbd>−</kbd></td><td>longer / shorter</td></tr>
+<tr><td>right click</td><td>frame menu: Hold, Loop, Reverse, Ping-pong, Insert Blank, Make Independent</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td><td>folder from selection</td></tr>
+<tr><td>double click</td><td>rename</td></tr>
+</table>
+
+<h3>Node quick reference</h3>
+<table class="ref">
+<tr><th>Node</th><th>One line</th></tr>
+<tr><td>Peg</td><td>pivot: move / rotate / scale what hangs on it</td></tr>
+<tr><td>Composite</td><td>draw order, front to back</td></tr>
+<tr><td>Sub-Composite</td><td>groups nodes into one unit</td></tr>
+<tr><td>Mask / Cutter</td><td>keep-inside / cut-away by a matte</td></tr>
+<tr><td>Line / Colour</td><td>splits a part into independently-ordered lines + colour</td></tr>
+<tr><td>Auto-Patch</td><td>one part's colour over another's lines, to hide a seam</td></tr>
+<tr><td>Envelope</td><td>outline + inner points, triangle-based bend</td></tr>
+</table>
+</section>
+
+</main>
+
+<footer>
+Blender Harmony — alpha build. This reference describes current, released behaviour; items marked
+<span class="badge">Prototype</span> may still change.
+</footer>
+
+</body>
+</html>

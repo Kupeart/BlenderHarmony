@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender Harmony — Tutorial</title>
+<style>
+:root{
+  --bg:#1b1d22; --panel:#24262c; --ink:#eef0f3; --mut:#9aa0ab;
+  --line:#34373f; --acc:#5dd6b8; --acc2:#f2a65a; --warn:#e8614f; --p2:#8e9bff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+header{padding:48px 20px 28px;text-align:center;border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse at top,#2a2d35,#1b1d22 70%)}
+header h1{font-size:clamp(28px,5vw,44px);margin:0 0 6px;letter-spacing:-0.02em}
+header .tag{color:var(--mut);font-size:17px;margin:0 0 18px}
+header .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:13px}
+header .badges span{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:4px 12px;color:var(--mut)}
+.partbar{display:flex;gap:10px;justify-content:center;margin:22px auto 0;flex-wrap:wrap}
+.partbar a{text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:10px 18px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.partbar a .dot{width:9px;height:9px;border-radius:50%}
+.partbar a.p1 .dot{background:var(--acc)} .partbar a.p2 .dot{background:var(--p2)}
+nav.toc{max-width:980px;margin:24px auto 0;padding:0 20px}
+nav.toc h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:18px 0 8px}
+nav.toc .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+nav.toc a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:10px 12px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}
+nav.toc a:hover{border-color:var(--acc)}
+nav.toc a .n{color:var(--acc);margin-right:6px}
+nav.toc.p2 a .n{color:var(--p2)}
+main{max-width:980px;margin:0 auto;padding:36px 20px 80px}
+.partheader{margin:56px 0 28px;padding:18px 22px;border-radius:14px;
+  background:linear-gradient(135deg,#242832,#1e2127);border:1px solid var(--line)}
+.partheader.p1{border-left:4px solid var(--acc)} .partheader.p2{border-left:4px solid var(--p2)}
+.partheader h2{margin:0 0 6px;font-size:28px}
+.partheader p{margin:0;color:var(--mut);max-width:68ch}
+section.feat{margin:0 0 56px;scroll-margin-top:16px}
+section.feat h2{font-size:24px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+section.feat h2 .num{color:var(--acc);font-size:16px;font-weight:700}
+section.feat.p2 h2 .num{color:var(--p2)}
+section.feat p.lede{color:var(--mut);margin:0 0 16px;max-width:62ch}
+.clipwrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.clipwrap video{display:block;width:100%;background:#000}
+.cliplabel{padding:10px 14px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:10px}
+.cliplabel b{color:var(--ink);font-weight:600}
+.steps{margin:16px 0 0;padding-left:1.1em}
+.steps li{margin:4px 0}
+.note{margin-top:14px;padding:10px 14px;background:#20232a;border-left:3px solid var(--acc2);
+  border-radius:0 8px 8px 0;color:var(--mut);font-size:14px}
+.note.tip{border-left-color:var(--acc)}
+hr.div{border:0;border-top:1px solid var(--line);margin:40px 0}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 20px;border-top:1px solid var(--line)}
+code{background:#2d313a;padding:1px 6px;border-radius:4px;font-size:0.92em}
+kbd{background:#2d313a;border:1px solid var(--line);border-radius:4px;padding:1px 7px;font-size:0.85em;font-family:inherit}
+@media(max-width:640px){header{padding:36px 16px 22px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Blender Harmony</h1>
+<p class="tag">Toon Boom–style rigging and cut-out animation for Grease Pencil, inside Blender.</p>
+<div class="badges">
+  <span>Blender 5.2+</span>
+  <span>Grease Pencil</span>
+  <span>Pegs &amp; Deformers</span>
+  <span>v0.1.0-alpha</span>
+</div>
+<div class="partbar">
+  <a class="p1" href="#part1"><span class="dot"></span>Part 1 — Drawing &amp; animation</a>
+  <a class="p2" href="#part2"><span class="dot"></span>Part 2 — Building a rig</a>
+</div>
+</header>
+
+<nav class="toc">
+<h3>Part 1 — Drawing &amp; animation</h3>
+<div class="grid">
+  <a href="#sketch"><span class="n">01</span>Rough sketching</a>
+  <a href="#lines"><span class="n">02</span>Clean linework</a>
+  <a href="#sculpt"><span class="n">03</span>Push &amp; Pull sculpt</a>
+  <a href="#shapetools"><span class="n">04</span>Shape tools</a>
+  <a href="#colouring"><span class="n">05</span>Colouring a shape</a>
+  <a href="#onion"><span class="n">06</span>Onion skin</a>
+  <a href="#copypaste"><span class="n">07</span>Copy / paste</a>
+  <a href="#retiming"><span class="n">08</span>Retiming</a>
+  <a href="#materials"><span class="n">09</span>Brushes &amp; materials</a>
+</div>
+<h3 class="p2">Part 2 — Building a rig</h3>
+<div class="grid">
+  <a href="#frompic"><span class="n">10</span>From drawing to rig</a>
+  <a href="#rignodes"><span class="n">11</span>Rig Nodes</a>
+  <a href="#pegs"><span class="n">12</span>Pegs &amp; hierarchy</a>
+  <a href="#mask"><span class="n">13</span>Mask</a>
+  <a href="#envelope"><span class="n">14</span>Envelope</a>
+  <a href="#puppet"><span class="n">15</span>Puppet</a>
+  <a href="#subcomp"><span class="n">16</span>Sub-Composite</a>
+  <a href="#duplicate"><span class="n">17</span>Duplicate / mirror</a>
+  <a href="#temprig"><span class="n">18</span>Temp Rig → bones</a>
+  <a href="#rec"><span class="n">19</span>REC: animate</a>
+  <a href="#playback"><span class="n">20</span>Playback</a>
+</div>
+</nav>
+
+<main>
+
+<p style="color:var(--mut);max-width:70ch">
+Every clip below is a real, unedited moment from actual working sessions, so what you see is
+exactly what you'll get. Clips are silent — turn on controls to scrub through them.
+</p>
+
+<div class="partheader p1" id="part1">
+<h2>Part 1 — Drawing &amp; animation</h2>
+<p>Most of what you'll do with Blender Harmony day to day is ordinary frame-by-frame animation:
+sketching, cleaning up lines, sculpting a shape instead of redrawing it, colouring, and moving
+poses around on the timeline. This part covers that workflow, with no rig involved yet.</p>
+</div>
+
+<hr class="div">
+
+<section class="feat" id="sketch">
+<h2><span class="num">01</span>Rough sketching with onion skin</h2>
+<p class="lede">Start loose. Blender Harmony's onion skin shows the frame before (red) and after
+(green) while you draw, the same way a flip-book animator works on paper.</p>
+<div class="clipwrap">
+<video src="clips/rough_sketch.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>A rough pose sketched with onion-skin neighbours visible</span><b>0:20</b></div>
+</div>
+<ul class="steps">
+  <li>Pick a rough brush (Bristle Dry, Charcoal…) and block in the pose — don't worry about clean lines yet.</li>
+  <li>Turn on <b>Onion Skin</b> to see the frames around the one you're on, in red/green.</li>
+  <li>Move to the next frame and sketch the next pose against those ghosts.</li>
+</ul>
+</section>
+
+<section class="feat" id="lines">
+<h2><span class="num">02</span>Clean linework</h2>
+<p class="lede">Once a pose reads, tighten it into final line art — usually with the Pen tool, so you get
+editable points and Bezier handles instead of a raw stroke.</p>
+<div class="clipwrap">
+<video src="clips/refine_lines.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Drawing clean head and face lines with the Pen tool</span><b>0:18</b></div>
+</div>
+<ul class="steps">
+  <li>The Pen tool places points and Bezier handles as you click and drag.</li>
+  <li>Switch to Edit Mode (<kbd>Q</kbd>) any time to adjust points and handles after the fact.</li>
+  <li>Keep separate pieces (head, ears, nose…) as separate shapes or parts if you'll want to move or
+  deform them independently later — see <a href="#frompic">Part 2</a>.</li>
+</ul>
+</section>
+
+<section class="feat" id="sculpt">
+<h2><span class="num">03</span>Push &amp; Pull sculpt</h2>
+<p class="lede">Instead of redrawing a line to fix it, grab it with a sculpt brush and nudge the
+nearby points — much faster for small corrections across many frames.</p>
+<div class="clipwrap">
+<video src="clips/push_sculpt.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Push sculpt reshaping a line, with "Selected only" on</span><b>0:18</b></div>
+</div>
+<div class="clipwrap" style="margin-top:14px">
+<video src="clips/pushpull_compare.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Pull then Push, fitting a filled shape to the line art under it</span><b>0:18</b></div>
+</div>
+<ul class="steps">
+  <li><b>Pull</b> moves points to follow the brush directly — good for a clean, predictable nudge.</li>
+  <li><b>Push</b> moves points incrementally with the stroke — softer, more like kneading clay.</li>
+  <li>Turn on <b>Selected only</b> to limit the effect to points you've already selected.</li>
+  <li><b>Mirror X</b> sculpts both sides of a symmetric shape at once.</li>
+</ul>
+</section>
+
+<section class="feat" id="shapetools">
+<h2><span class="num">04</span>Shape tools: Symmetrize &amp; Circle</h2>
+<p class="lede">A couple of tools built specifically for cut-out–style shapes, on top of Grease
+Pencil's own toolset.</p>
+<div class="clipwrap">
+<video src="clips/symmetrize.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Symmetrize: mirrors a shape across its centre</span><b>0:14</b></div>
+</div>
+<div class="clipwrap" style="margin-top:14px">
+<video src="clips/circle_tool.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Circle tool: drag to place, Shift keeps proportions, Alt draws from the centre</span><b>0:14</b></div>
+</div>
+<div class="clipwrap" style="margin-top:14px">
+<video src="clips/pull_sculpt.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Pull sculpt with a visible brush: size and falloff rings</span><b>0:14</b></div>
+</div>
+<ul class="steps">
+  <li><b>Symmetrize</b> (right-click a point → Harmony Symmetrize) mirrors one half of a shape onto
+  the other, around the part's centre.</li>
+  <li><b>Circle</b> / <b>Square</b> / <b>Star</b> / <b>Triangle</b> are ready shapes from the
+  <kbd>Shift</kbd>+<kbd>A</kbd> pie menu.</li>
+</ul>
+</section>
+
+<section class="feat" id="colouring">
+<h2><span class="num">05</span>Colouring a shape</h2>
+<p class="lede">The fastest way to colour a drawing right now is to paint a rough, oversized blob of
+colour, then trim it back to the line art above it with <b>Trim/Cutter</b> — it snaps to the lines
+instantly.</p>
+<div class="clipwrap">
+<video src="clips/trim_cutter_colour.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>A rough colour blob, trimmed to the head outline in one go</span><b>0:20</b></div>
+</div>
+<ol class="steps">
+  <li>On a colour layer under your line layer, paint a loose, oversized blob over the area —
+  it doesn't need to be neat.</li>
+  <li>Run <b>Trim/Cutter</b> and drag across the parts that stick out past the line art.</li>
+  <li>The colour snaps cleanly to the outline above it.</li>
+</ol>
+<div class="note">The paint bucket is still being fixed for a colour layer sitting under a line
+layer — until then, the paint-and-trim method above is the reliable way to colour a shape.</div>
+</section>
+
+<section class="feat" id="onion">
+<h2><span class="num">06</span>Onion skin while redrawing a held frame</h2>
+<p class="lede">Onion skin keeps working as a drawing aid even once you're deep into a shot,
+showing the neighbouring poses in red and green as you add a new drawing.</p>
+<div class="clipwrap">
+<video src="clips/onion_held.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Drawing a new pose over red/green onion-skin neighbours</span><b>0:16</b></div>
+</div>
+<div class="note tip">Editing a frame that's currently a held/exposed drawing creates a new
+drawing at that frame rather than changing the earlier one — turn on <b>New Drawing</b> explicitly
+if that's what you want every time.</div>
+</section>
+
+<section class="feat" id="copypaste">
+<h2><span class="num">07</span>Copy / paste across frames</h2>
+<p class="lede">Copy a shape once and paste it onto other frames instead of redrawing it each
+time — handy for anything that barely changes, like eyes.</p>
+<div class="clipwrap">
+<video src="clips/copypaste.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Copying a shape and pasting it onto a later frame</span><b>0:16</b></div>
+</div>
+<div class="note tip">A pasted shape lands back where it was copied from, so if the pose has
+moved (a turned head, say) you'll still need to move or scale it into place after pasting.</div>
+</section>
+
+<section class="feat" id="retiming">
+<h2><span class="num">08</span>Retiming</h2>
+<p class="lede">Drag keys on the timeline to change the timing of an action without
+re-drawing or re-posing anything.</p>
+<div class="clipwrap">
+<video src="clips/retiming.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Dragging a range of keys on the Master row to retime a beat</span><b>0:16</b></div>
+</div>
+<ul class="steps">
+  <li>Select one or more keys on a timeline row.</li>
+  <li>Drag them left or right to hold a pose longer or shorter.</li>
+</ul>
+</section>
+
+<section class="feat" id="materials">
+<h2><span class="num">09</span>Brushes &amp; materials</h2>
+<p class="lede">Different parts usually want different brushes and materials — line brushes for
+line art, soft brushes for colour, and the Eyedropper to reuse a colour you've already used.</p>
+<div class="clipwrap">
+<video src="clips/hair_drawing.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>A new material (Charcoal) for hair line art, on its own part</span><b>0:18</b></div>
+</div>
+<div class="clipwrap" style="margin-top:14px">
+<video src="clips/eyedropper.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Picking up an existing colour from the drawing with the Eyedropper</span><b>0:16</b></div>
+</div>
+<ul class="steps">
+  <li>Each material remembers its own brush tip, size and Stroke/Fill setting.</li>
+  <li>The Eyedropper (material or colour mode) samples what's already on the canvas.</li>
+</ul>
+<div class="note">Switching material or brush can load a very different stored size than what you
+were just using — check the brush size after switching, especially right after creating a new material.</div>
+</section>
+
+<hr class="div">
+
+<div class="partheader p2" id="part2">
+<h2>Part 2 — Building a rig</h2>
+<p>Once the drawing exists, Blender Harmony can turn it into a puppet: parts wired into pegs and
+deformers through a node graph, so you can pose and keyframe it instead of redrawing every frame.
+This part picks up from where Part 1 leaves off.</p>
+</div>
+
+<section class="feat p2" id="frompic">
+<h2><span class="num">10</span>From a flat drawing to a rig</h2>
+<p class="lede">Each separate piece you drew becomes a <b>part</b>. Rename it well — the name
+follows it everywhere: nodes, the layer list, and the timeline.</p>
+<div class="clipwrap">
+<video src="clips/rignodes_pony.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Renaming a part and opening Rig Nodes to see it alongside the rest</span><b>0:16</b></div>
+</div>
+</section>
+
+<section class="feat p2" id="rignodes">
+<h2><span class="num">11</span>Rig Nodes &amp; the Composite</h2>
+<p class="lede">Every part feeds into a <b>Composite</b> node, which controls draw order
+(front to back). This is also where you build the rig itself, adding pegs, deformers, masks and
+groups as nodes.</p>
+<div class="clipwrap">
+<video src="clips/rig_nodes.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>The Rig Nodes editor with several parts wired into the Composite</span><b>0:18</b></div>
+</div>
+<ul class="steps">
+  <li>New parts wire into the Composite automatically.</li>
+  <li>Reorder parts with the up/down arrows on the Composite node, or in the layer list.</li>
+  <li><kbd>Shift</kbd>+<kbd>A</kbd> in the node editor opens the Add menu: Part, Group Peg,
+  Sub-Composite, Envelope, Mask, Line/Colour.</li>
+</ul>
+</section>
+
+<section class="feat p2" id="pegs">
+<h2><span class="num">12</span>Pegs &amp; hierarchy</h2>
+<p class="lede">A <b>Peg</b> is a pivot you can move, rotate and scale — wire a part under a peg to
+control it, and nest pegs to build a parent/child hierarchy (eyes under the head, head under the body).</p>
+<div class="clipwrap">
+<video src="clips/pegs.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Parts wired under a peg; the layer list nests them automatically</span><b>0:18</b></div>
+</div>
+<ul class="steps">
+  <li>Add a peg (<code>Add → Group Peg</code>) and wire a part — or several — into its input.</li>
+  <li>Nest pegs under other pegs: moving a parent peg carries everything wired beneath it.</li>
+  <li>Rename each peg to match what it drives — the name shows up in the layer list and the timeline.</li>
+</ul>
+</section>
+
+<section class="feat p2" id="mask">
+<h2><span class="num">13</span>Mask: clipping one part to another</h2>
+<p class="lede">A <b>Mask</b> node clips a part to the silhouette of another — the classic use is
+keeping teeth, tongue or a pupil inside the shape of the mouth or eye around it.</p>
+<div class="clipwrap">
+<video src="clips/mask.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Teeth clipped to the mouth outline — no more poking out past the lips</span><b>0:18</b></div>
+</div>
+<ol class="steps">
+  <li>Add a <b>Mask</b> node and wire the part to be clipped into it.</li>
+  <li>Wire the clipping shape in as the matte input.</li>
+  <li>The Mask keeps working after the matte part is deformed — a blinking eyelid will correctly
+  hide the pupil underneath it.</li>
+</ol>
+</section>
+
+<section class="feat p2" id="envelope">
+<h2><span class="num">14</span>Envelope deformer</h2>
+<p class="lede">An <b>Envelope</b> wraps a part in an editable outline. Push and pull its points to
+squash, stretch or bend the part — a blink, a smile, a mouth opening — without redrawing anything.</p>
+<div class="clipwrap">
+<video src="clips/envelope_add.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Adding an Envelope and shaping its outline around the eye</span><b>0:16</b></div>
+</div>
+<div class="clipwrap" style="margin-top:14px">
+<video src="clips/envelope_test.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Test mode: dragging an outline point squashes the eye like a closing lid</span><b>0:14</b></div>
+</div>
+<div class="clipwrap" style="margin-top:14px">
+<video src="clips/envelope_mouth.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>An Envelope on the mouth, opened wide for an expression</span><b>0:16</b></div>
+</div>
+<ol class="steps">
+  <li>Select a part and add an <b>Envelope</b> deformer (<code>Add → Envelope</code>).</li>
+  <li>Pen-draw the outline: click to place outline points, click inside for an extra inner point,
+  click outside to start another island.</li>
+  <li><b>Test</b> the deformer: drag its points and edge handles to preview the squash/stretch live.</li>
+  <li><b>Accept</b> to keep editing the outline, or leave Test mode and the deformer is ready to
+  pose and animate.</li>
+</ol>
+<div class="note tip">An Envelope only deforms the part it's attached to. For a part sitting on top
+of another (a pupil on an eye), either give it its own Envelope, or Mask it to the part that's
+already deformed.</div>
+</section>
+
+<section class="feat p2" id="puppet">
+<h2><span class="num">15</span>Puppet deformer</h2>
+<p class="lede">A <b>Puppet</b> deformer pins points across a part and lets you drag them like
+cloth — softer, more organic deformation than an Envelope's outline.</p>
+<div class="clipwrap">
+<video src="clips/puppet_hair_simple.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>A simple case: Puppet pins along a strand of hair</span><b>0:16</b></div>
+</div>
+<div class="clipwrap" style="margin-top:14px">
+<video src="clips/puppet.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>A fuller case: Puppet pins on the mouth/teeth, dragged narrower</span><b>0:18</b></div>
+</div>
+<ul class="steps">
+  <li>Add a <b>Puppet</b> deformer the same way as an Envelope.</li>
+  <li>Place pins on the part; each one can carry its own <b>Stiffness</b>.</li>
+  <li>Drag a pin to deform the surrounding mesh smoothly — raise Stiffness for a pin that should
+  resist stretching, lower it for one that should follow loosely.</li>
+</ul>
+</section>
+
+<section class="feat p2" id="subcomp">
+<h2><span class="num">16</span>Sub-Composite &amp; groups</h2>
+<p class="lede">Group related parts (an eye with its pupil and highlight, say) into a
+<b>Sub-Composite</b> so you can move, duplicate or hide the whole group as one unit.</p>
+<div class="clipwrap">
+<video src="clips/subcomposite.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>An eye group, built from several parts and pegs</span><b>0:16</b></div>
+</div>
+<ul class="steps">
+  <li>Select the nodes to group and add a <b>Sub-Composite</b>.</li>
+  <li>The group gets its own order arrows and a single row in the layer list.</li>
+  <li>Frames (<kbd>F2</kbd> node label, or the node right-click menu) label a cluster of nodes
+  without changing how they wire together.</li>
+</ul>
+</section>
+
+<section class="feat p2" id="duplicate">
+<h2><span class="num">17</span>Duplicate part / group, with mirroring</h2>
+<p class="lede">Build one side of a symmetric face, then duplicate it to the other side instead of
+drawing and rigging everything twice.</p>
+<div class="clipwrap">
+<video src="clips/duplicate.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>The right eye group duplicated to the left side</span><b>0:16</b></div>
+</div>
+<ol class="steps">
+  <li>Select the part or group to copy (for example, the whole <code>Reye</code> group).</li>
+  <li>Use <b>Duplicate</b> with <b>Replace R→L</b> to copy it to the opposite side and rename it
+  automatically (<code>Reye</code> → <code>Leye</code>).</li>
+  <li>Check the result — position, pivots and the drawing itself on the new side — and adjust by
+  hand where needed.</li>
+</ol>
+</section>
+
+<section class="feat p2" id="temprig">
+<h2><span class="num">18</span>Temp Rig → Make Deformer</h2>
+<p class="lede">For longer, chain-like shapes — hair, a tail, a floppy hat — build a quick bone
+chain, pose it to get the bend you want, then bake it into a deformer you can animate frame by frame.</p>
+<div class="clipwrap">
+<video src="clips/makedeformer_simple.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>A simple case: a hair strand, posed and turned into a deformer</span><b>0:16</b></div>
+</div>
+<div class="clipwrap" style="margin-top:14px">
+<video src="clips/temprig_bones.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>A fuller case: a bone chain on a hat, turned into a deformer with Make Deformer</span><b>0:18</b></div>
+</div>
+<ol class="steps">
+  <li>Enter <b>Temp Rig</b> on the part and draw a bone chain along it, joint by joint.</li>
+  <li>Pose the chain to check the bend/weighting looks right (Stretchy Bones, Region/Flexi/Curve
+  weighting, Joint Blend).</li>
+  <li><b>Make Deformer</b> converts the posed chain into a regular deformer node in the rig — from
+  here it behaves like any other deformer and can be keyframed in REC.</li>
+</ol>
+</section>
+
+<section class="feat p2" id="rec">
+<h2><span class="num">19</span>REC: posing and keyframes</h2>
+<p class="lede">Switch to the <b>Rig</b> tab and turn on <b>REC Animate</b> to start keyframing:
+every peg move, deformer pose or bone pose you make while recording is captured on the timeline.</p>
+<div class="clipwrap">
+<video src="clips/rec_basics.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>A simple case: posing one part's peg and pins with REC on</span><b>0:20</b></div>
+</div>
+<div class="clipwrap" style="margin-top:14px">
+<video src="clips/rec_animate.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>A fuller case: posing several parts in a row — an expression taking shape</span><b>0:20</b></div>
+</div>
+<ul class="steps">
+  <li>Turn on <b>REC Animate</b> (the viewport border turns red while recording).</li>
+  <li>Move to the frame you want to pose, then move pegs, drag deformer points, or pose a bone
+  chain — each change keys that frame.</li>
+  <li><b>Keyframe All</b> keys every rig element at once, at the current frame.</li>
+  <li><b>Make Rest Pose</b> clears a peg or deformer's keys and returns it to its rest state.</li>
+  <li><b>Saved poses</b> let you store and re-apply a full pose across the rig.</li>
+</ul>
+<div class="note">A pivot (Move Pivot) is best set <i>before</i> you start keying a peg — moving
+the pivot afterward changes what the existing keys mean.</div>
+<div class="note tip">A part on its own peg (not shared with anything else) re-poses the most
+predictably from one drawing to the next.</div>
+</section>
+
+<section class="feat p2" id="playback">
+<h2><span class="num">20</span>Playback</h2>
+<p class="lede">Play the timeline back to see your poses tween smoothly into one another.</p>
+<div class="clipwrap">
+<video src="clips/playback.mp4" controls muted loop playsinline></video>
+<div class="cliplabel"><span>Playback between posed frames — the expression animates smoothly</span><b>0:16</b></div>
+</div>
+<ul class="steps">
+  <li>Press Play (or <kbd>Space</kbd>) with poses keyed on at least two frames.</li>
+  <li>Pegs, Envelope/Puppet points and bone poses all tween between their keyed frames.</li>
+  <li>Scrub the timeline to check a pose at any point, then drop back into REC to refine it.</li>
+</ul>
+</section>
+
+<hr class="div">
+<p style="color:var(--mut);text-align:center;max-width:62ch;margin:0 auto 20px">
+That's the full workflow: draw and animate frame by frame when that's all a shot needs, or wire a
+rig with pegs, masks and deformers when you want to pose and reuse a character across many shots.
+The two aren't exclusive — most shows mix both.
+</p>
+
+</main>
+
+<footer>
+Blender Harmony — alpha build. Clips are unedited moments from real drawing and rigging sessions.
+</footer>
+
+</body>
+</html>

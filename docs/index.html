@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender Harmony — 2D cut-out animation for Grease Pencil</title>
+<meta name="description" content="Free, open-source Blender 5.2 extension: pegs, rig nodes, deformers and a 2D timeline for Grease Pencil cut-out animation.">
+<style>
+:root{--bg:#1b1d22;--panel:#24262c;--ink:#eef0f3;--mut:#9aa0ab;--line:#34373f;--acc:#5dd6b8;--acc2:#f2a65a;--proto:#c08ef0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+header{padding:64px 20px 40px;text-align:center;border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse at top,#2a2d35,#1b1d22 70%)}
+h1{font-size:clamp(32px,6vw,54px);margin:0 0 8px;letter-spacing:-0.02em}
+.tag{color:var(--mut);font-size:19px;margin:0 auto 26px;max-width:640px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn.main{background:var(--acc);color:#10231e;border-color:var(--acc)}
+.btn:hover{border-color:var(--acc)}
+.meta{color:var(--mut);font-size:14px;margin-top:16px}
+main{max-width:1000px;margin:0 auto;padding:30px 20px 80px}
+h2{font-size:26px;margin:50px 0 14px;scroll-margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card video{width:100%;display:block;background:#000;aspect-ratio:16/9;object-fit:cover}
+.card .t{padding:12px 16px 16px}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:0;color:var(--mut);font-size:14.5px}
+.exp{color:var(--proto);font-size:12px;font-weight:700;border:1px solid var(--proto);border-radius:5px;padding:0 5px;margin-left:6px}
+ol li,ul li{margin:6px 0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+kbd{background:#33363e;border:1px solid #4a4e58;border-radius:4px;padding:0 5px;font-size:13px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center;padding:24px 20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Blender Harmony</h1>
+  <p class="tag">Free 2D cut-out animation for Blender's Grease Pencil: draw parts, rig them with pegs and
+  deformers in a node view, and animate on a timeline made for 2D.</p>
+  <div class="btns">
+    <a class="btn main" href="https://github.com/Kupeart/BlenderHarmony/releases/latest">⬇ Download</a>
+    <a class="btn" href="tutorial/">Tutorial</a>
+    <a class="btn" href="reference/">Reference</a>
+    <a class="btn" href="https://github.com/Kupeart/BlenderHarmony">GitHub</a>
+  </div>
+  <div class="meta">v0.1 alpha · Blender 5.2+ · GPL-3.0 · free and open source</div>
+</header>
+<main>
+
+<h2 id="features">What it does</h2>
+<div class="grid">
+  <div class="card"><video src="tutorial/clips/hair_drawing.mp4" autoplay muted loop playsinline></video>
+    <div class="t"><h3>Draw room</h3><p>Pencil, Brush and Bezier Pen; every stroke becomes an editable shape.
+    Materials in folders, a paint bucket that reads the lines, Behind Lines painting.</p></div></div>
+  <div class="card"><video src="tutorial/clips/pegs.mp4" autoplay muted loop playsinline></video>
+    <div class="t"><h3>Pegs &amp; rig nodes</h3><p>Connect parts and pegs in a node view. Masks, cutters,
+    folders, and a Rig Doctor that keeps the links healthy.</p></div></div>
+  <div class="card"><video src="tutorial/clips/envelope_mouth.mp4" autoplay muted loop playsinline></video>
+    <div class="t"><h3>Deformers</h3><p>Envelope meshes and Puppet curves bend drawings smoothly, with
+    shape-aware weights.</p></div></div>
+  <div class="card"><video src="tutorial/clips/rec_animate.mp4" autoplay muted loop playsinline></video>
+    <div class="t"><h3>Animate</h3><p>REC and pose, a 2D timeline with peg rows and exposures, Tween slider,
+    pose onion skin, Light Table.</p></div></div>
+  <div class="card"><video src="tutorial/clips/duplicate.mp4" autoplay muted loop playsinline></video>
+    <div class="t"><h3>Switch Pegs &amp; Smart Actions <span class="exp">EXPERIMENTAL</span></h3><p>Swap whole
+    sub-rigs (front / ¾ / back) and drive actions with on-canvas controllers.</p></div></div>
+  <div class="card"><video src="tutorial/clips/playback.mp4" autoplay muted loop playsinline></video>
+    <div class="t"><h3>Reference &amp; 3D room</h3><p>Images, video and sound on their own rows; place 2D
+    characters and planes in depth in front of the camera.</p></div></div>
+</div>
+<p>Everything, chapter by chapter: <a href="reference/">the Reference</a>.</p>
+
+<h2 id="install">Install</h2>
+<div class="box"><ol>
+  <li>Download <b>blender_harmony-0.1.0.zip</b> from the <a href="https://github.com/Kupeart/BlenderHarmony/releases/latest">latest release</a>. Don't unzip it.</li>
+  <li>In Blender 5.2: <b>Edit → Preferences → Get Extensions</b>, the <b>⌄</b> menu at the top right → <b>Install from Disk…</b>, and pick the ZIP.</li>
+  <li>Start with <b>☰ → Tutorial</b> inside Blender, or <a href="tutorial/">read it here</a>.</li>
+</ol></div>
+
+<h2 id="issues">Known issues</h2>
+<div class="box"><ul>
+  <li>This is an <b>alpha</b>: save often. Smart Actions is experimental and may change.</li>
+  <li>Needs Blender <b>5.2</b>; older versions are not supported.</li>
+  <li>Pop-up windows (Replacements, Drawings, Smart Actions) stay on top only on Linux/X11; elsewhere they open as normal windows.</li>
+  <li>For a second after opening a file the status bar may show a "Tool bh.plain_brush" message. It's harmless.</li>
+</ul>
+<p>Found something else? <a href="https://github.com/Kupeart/BlenderHarmony/issues">Report it in Issues</a>
+(what you did, what happened, your Blender version; a small .blend helps a lot).</p></div>
+
+<h2 id="ideas">Wishes &amp; ideas</h2>
+<div class="box"><p>Missing a tool you know from another 2D program? Share it in
+<a href="https://github.com/Kupeart/BlenderHarmony/discussions/categories/ideas">Discussions → Ideas</a> and vote on others' ideas.</p></div>
+
+<h2 id="contribute">Contribute</h2>
+<div class="box"><p>Developers are welcome: start with
+<a href="https://github.com/Kupeart/BlenderHarmony/blob/main/CONTRIBUTING.md">CONTRIBUTING</a> and
+<a href="https://github.com/Kupeart/BlenderHarmony/blob/main/ARCHITECTURE.md">ARCHITECTURE</a>.
+The repository includes its test suite and notes for AI coding assistants (CLAUDE.md).</p></div>
+
+</main>
+<footer>Blender Harmony · GPL-3.0-or-later · Not affiliated with the Blender Foundation or Toon Boom.
+"Blender" is a trademark of the Blender Foundation.</footer>
+</body>
+</html>
