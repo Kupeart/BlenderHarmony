@@ -14,4 +14,4 @@ license = ["SPDX:GPL-3.0-or-later"]
 tags = ["Animation", "Rigging", "Grease Pencil"]
 
 [build]
-paths_exclude_pattern = ["__pycache__/", "/.git/", "/.github/", "/.gitignore", "/tests/", "*.blend1", "*.zip"]
+paths_exclude_pattern = ["__pycache__/", "/.git/", "/.github/", "/.gitignore", "/tests/", "/docs/media/", "/docs/index.html", "*.blend1", "*.zip"]

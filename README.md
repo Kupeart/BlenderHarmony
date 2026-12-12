@@ -5,7 +5,10 @@
 Blender Harmony turns Blender 5.2 into a 2D cut-out animation studio: draw parts, connect them with pegs in a node view,
 bend them with deformers, and animate on a timeline built for 2D — inspired by the way dedicated 2D studio tools work.
 
-🌐 **Website, tutorial and full reference:** https://kupeart.github.io/BlenderHarmony/
+🌐 **Website, tutorial and full reference:** https://kupeart.github.io/BlenderHarmony/ ·
+⬇ **[Download the latest release](https://github.com/Kupeart/BlenderHarmony/releases/latest)**
+
+![Animating a rigged character with pegs and deformers](docs/media/animate.gif)
 
 ## Features
 
@@ -21,6 +24,23 @@ bend them with deformers, and animate on a timeline built for 2D — inspired by
 - **Smart Actions** *(Experimental)* — controllers (slider, 2D pad, dial) that play short actions.
 - **Reference layers** — images, video and sound on their own timeline rows.
 - **3D room** — place 2D characters and planes in depth in front of the camera (multiplane).
+
+## See it in action
+
+| Draw | Rig nodes |
+|---|---|
+| ![Drawing parts with the Pencil and materials](docs/media/drawing.gif) | ![Connecting parts and pegs in the node view](docs/media/rig_nodes.gif) |
+| **Deformers** | **Puppet curves** |
+| ![An Envelope deformer bending the mouth](docs/media/deformer.gif) | ![Puppet curves bending hair](docs/media/puppet.gif) |
+| **Masks** | **Playback** |
+| ![A mask keeps the eye inside its shape](docs/media/mask.gif) | ![Playing the animation](docs/media/playback.gif) |
+
+<p>
+<img src="docs/media/character.jpg" width="49%" alt="The Rig room: a character with its pegs, hierarchy and timeline">
+<img src="docs/media/nodes.jpg" width="49%" alt="A Sub-Composite group in the node view">
+</p>
+
+More short videos in the [tutorial](https://kupeart.github.io/BlenderHarmony/tutorial/).
 
 ## Install
 
